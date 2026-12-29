@@ -39,8 +39,9 @@ try {
     echo json_encode(['success' => true, 'message' => 'Yanıt başarıyla gönderildi']);
     exit;
 } catch (Exception $e) {
+    error_log('add_admin_reply.php: ' . $e->getMessage());
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Sunucu hatası: ' . $e->getMessage()]);
+    echo json_encode(['success' => false, 'message' => 'Sunucu hatası']);
     exit;
 }
 ?>

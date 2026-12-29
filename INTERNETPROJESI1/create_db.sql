@@ -14,6 +14,14 @@ CREATE TABLE IF NOT EXISTS `users` (
   UNIQUE KEY `email_unique` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE IF NOT EXISTS `login_rate_limits` (
+  `rate_key` CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `window_start` DATETIME NOT NULL,
+  `attempts` INT UNSIGNED NOT NULL,
+  PRIMARY KEY (`rate_key`),
+  KEY `window_start_idx` (`window_start`)
+) ENGINE=InnoDB DEFAULT CHARSET=ascii;
+
 CREATE TABLE IF NOT EXISTS `medications` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `user_id` INT UNSIGNED NOT NULL,

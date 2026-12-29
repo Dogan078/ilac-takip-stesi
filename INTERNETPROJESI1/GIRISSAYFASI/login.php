@@ -29,27 +29,72 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 1) {
     exit;
 }
 
-// Kullanıcıyı veritabanında ara
+$clientIp = $_SERVER['REMOTE_ADDR'] ?? '';
+if (!filter_var($clientIp, FILTER_VALIDATE_IP)) {
+    error_log('Login request received without a valid client IP.');
+    http_response_code(500);
+    echo json_encode(['success' => false, 'message' => 'Sunucu hatası.']);
+    exit;
+}
+
+$emailRateKey = hash('sha256', "email\0" . $clientIp . "\0" . strtolower($email));
+$ipRateKey = hash('sha256', "ip\0" . $clientIp);
+
 try {
+    $pdo->exec("CREATE TABLE IF NOT EXISTS login_rate_limits (
+        rate_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+        window_start DATETIME NOT NULL,
+        attempts INT UNSIGNED NOT NULL,
+        PRIMARY KEY (rate_key),
+        KEY window_start_idx (window_start)
+    ) ENGINE=InnoDB DEFAULT CHARSET=ascii;");
+
+    $pdo->exec('DELETE FROM login_rate_limits WHERE window_start < DATE_SUB(NOW(), INTERVAL 15 MINUTE)');
+    $rateLimitStmt = $pdo->prepare(
+        'INSERT INTO login_rate_limits (rate_key, window_start, attempts) VALUES (?, NOW(), 1)
+         ON DUPLICATE KEY UPDATE
+         attempts = IF(window_start < DATE_SUB(NOW(), INTERVAL 15 MINUTE), 1, attempts + 1),
+         window_start = IF(window_start < DATE_SUB(NOW(), INTERVAL 15 MINUTE), NOW(), window_start)'
+    );
+    $rateLimitStmt->execute([$emailRateKey]);
+    $rateLimitStmt->execute([$ipRateKey]);
+
+    $rateLimitStmt = $pdo->prepare(
+        'SELECT rate_key, attempts FROM login_rate_limits
+         WHERE rate_key IN (?, ?) AND window_start >= DATE_SUB(NOW(), INTERVAL 15 MINUTE)'
+    );
+    $rateLimitStmt->execute([$emailRateKey, $ipRateKey]);
+    $rateLimits = [];
+    foreach ($rateLimitStmt->fetchAll() as $rateLimit) {
+        $rateLimits[$rateLimit['rate_key']] = (int)$rateLimit['attempts'];
+    }
+
+    if (($rateLimits[$emailRateKey] ?? 0) > 5 || ($rateLimits[$ipRateKey] ?? 0) > 30) {
+        http_response_code(429);
+        echo json_encode(['success' => false, 'message' => 'Çok fazla giriş denemesi. Lütfen 15 dakika sonra tekrar deneyin.']);
+        exit;
+    }
+
+    // Kullanıcıyı veritabanında ara
     $stmt = $pdo->prepare('SELECT id, password FROM users WHERE email = ? LIMIT 1');
     $stmt->execute([$email]);
     $user = $stmt->fetch();
-    if (!$user) {
+    if (!$user || !password_verify($password, $user['password'])) {
         echo json_encode(['success' => false, 'message' => 'E-posta veya parola hatalı.']);
         exit;
     }
 
-    if (password_verify($password, $user['password'])) {
-        // Başarılı giriş. Session başlat ve kullanıcıyı sakla
-        $_SESSION['user_id'] = (int)$user['id'];
-        echo json_encode(['success' => true, 'message' => 'Giriş başarılı.']);
-        exit;
-    } else {
-        echo json_encode(['success' => false, 'message' => 'E-posta veya parola hatalı.']);
-        exit;
+    $clearRateLimitStmt = $pdo->prepare('DELETE FROM login_rate_limits WHERE rate_key = ?');
+    $clearRateLimitStmt->execute([$emailRateKey]);
+    if (!session_regenerate_id(true)) {
+        throw new RuntimeException('Failed to regenerate session ID after login.');
     }
+    $_SESSION['user_id'] = (int)$user['id'];
+    echo json_encode(['success' => true, 'message' => 'Giriş başarılı.']);
+    exit;
     // Hata durumunda genel bir hata mesajı döndür
 } catch (Exception $e) {
+    error_log('Login error: ' . $e->getMessage());
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => 'Sunucu hatası.']);
     exit;

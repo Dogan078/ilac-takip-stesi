@@ -77,9 +77,6 @@ document.addEventListener("DOMContentLoaded", function() {
                 body: JSON.stringify(payload)
             })
             .then(async res => {
-                if (!res.ok) {
-                    throw new Error('HTTP error ' + res.status);
-                }
                 const text = await res.text();
                 let data;
                 try {
