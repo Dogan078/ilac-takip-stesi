@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İlaç Takibim</title>
+    <link rel="stylesheet" href="Main.css">
+    <link rel="icon" type="image/png" href="../RESİMLER_VİDOLAR/sitelogo.png">
+</head>
+<body>
+     
+
+    <div class="user-icon-bar">
+        <div class="user-icon-container"><!--Sol üstekki ikon-->
+            <img src="../RESİMLER_VİDOLAR/user.png" alt="Kullanıcı" class="user-icon-image" id="userIcon">
+        </div>
+        
+        <div class="sitelogosu"><!-- logo-->
+            <img src="../RESİMLER_VİDOLAR/sitelogo.png" alt="İlaç Takip Logo" class="logo">
+        </div>
+    </div>
+    
+    <div class="sidebar" id="sidebar"> <!-- Yan menü Ayarları -->
+        <div class="sidebar-header"> <!-- Yan menü başlığı -->
+            <span>Kullanıcı Menüsü</span>
+            <button class="close-btn" id="closeSidebar">&times;</button><!-- Kapatma butonu -->
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="../İLAÇLARIM/ilaclarim.html">İlaçlarım</a></li>
+            <li><a href="#" id="geriBildirimBtn">Admin Geri Dönüş Bildirimi</a></li>
+            <li><a href="#" id="helpBtn">Geri Bildirim Gönder</a></li>
+            <li><a href="#" onclick="eminmisin()">Hesaptan Çıkış</a></li>
+            
+        </ul>        
+    </div> 
+
+   
+ 
+<div id="popup" class="modal"><!-- Geri Bildirim Modalı -->
+  <div class="modal-content"><!-- Modal içeriği -->
+    <h2>Geri bildirim gönder</h2>
+
+    <textarea placeholder="Bu uygulamayı kullanma deneyiminizi bizimle paylaşın..."></textarea>
+
+    <p class="info">
+       Uygulamayı iyileştirmek için kullanılır. Teşekkürler!
+    </p>
+
+    <div class="buttons"> <!-- Butonlar -->
+      <button class="cancel">İptal</button>
+      <button class="send" disabled>Gönder</button>
+    </div>
+  </div>
+</div>
+
+<!-- Geri Dönüş Bildirimi Modalı -->
+<div id="adminRepliesModal" class="modal" style="display:none">
+  <div class="modal-content"><!-- Modal içeriği -->
+    <span class="modal-close-btn" id="closeAdminRepliesBtn">&times;</span><!-- Kapatma butonu -->
+    <h2>Admin Geri Dönüşleri</h2>
+    <div id="adminRepliesList" class="admin-replies-list">
+      <p style="text-align:center; color: #888;">Yükleniyor...</p>
+    </div>
+  </div>
+</div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <p>Hesabınızdan çıkış yapmak istediğinize emin misiniz?</p>
+            <div class="Ek_Bildirim_Butonlari">
+                <button id="modalEvet">Evet</button>
+                <button id="modalHayir">Hayır</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Çakışma bildirimi modalı: aynı sayfada görünür; aria-hidden ile erişilebilirlik kontrolü -->
+    <div class="modal-overlay" id="conflictModalOverlay" aria-hidden="true">
+        <div class="modal-box">
+            <!-- Çakışma mesajının gösterildiği paragraf -->
+            <p id="conflictModalMessage">Çakışma mesajı buraya gelecek</p>
+            <div class="Ek_Bildirim_Butonlari">
+                <!-- Kullanıcı çakışmayı onaylarsa devam butonu -->
+                <button id="conflictYes">Devam Et</button>
+                <!-- Kullanıcı vazgeçmek isterse -->
+                <button id="conflictNo">Vazgeç</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ana içerik: uygulama başlığı, yeni ilaç ekleme butonu ve ilaç listesi -->
+    <div class="container">
+        <h1 id="greeting">Sağlıklı Günler</h1>
+        <!-- Buton: yeni ilaç modalını açar -->
+        <button id="addMedBtn">💊 Yeni İlaç Ekle</button>
+       
+        <!-- Dinamik olarak doldurulacak ilaç listesi -->
+        <ul id="medicationList">
+        
+        </ul>
+    </div>
+
+    <!-- Yeni ilaç ekleme modalı -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <!-- Kapatma ikonu -->
+            <span class="modal-close-btn" id="closeModalBtn">&times;</span>
+            <h2>Yeni İlaç Bilgileri</h2>
+            <!-- İlaç formu: ad, doz, frekans ve zaman dilimleri -->
+            <form id="medicationForm">
+                <div class="form-group">
+                    <label for="medName">İlaç Adı:</label>
+                    <input type="text" id="medName" required>
+                </div>
+                <div class="form-group">
+                    <label for="medDose">İlaç Dozu (örn: 500mg, 1 Tablet) :</label>
+                    <input type="text" id="medDose" required>
+                </div>
+                <div class="form-group">
+                    <label for="medFrequency">Günde Kaç Defa:</label>
+                    <input type="number" id="medFrequency" min="1" max="10" value="1" required>
+                </div>
+                <hr>
+                <!-- Zaman aralıklarının ekleneceği konteyner -->
+                <div id="timeSlotsContainer">
+                </div>
+                <!-- Form gönderme butonu: ilacı kaydeder -->
+                <button type="submit" id="submitMedBtn">İlacı Kaydet</button>
+            </form>
+        </div>
+    </div>
+
+    
+    <!-- Sayfa javascript'i: etkileşimleri yöneten Main.js dosyası -->
+    <script src="Main.js"></script>
+</body>
+</html>

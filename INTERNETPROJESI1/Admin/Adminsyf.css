@@ -1,0 +1,309 @@
+body {
+    background-image: url('../RESİMLER_VİDOLAR/Ilac_Arkaplan.png'); 
+    background-size: cover; 
+    background-attachment: fixed; 
+    background-color: rgba(0, 0, 0, 0.696); 
+    background-blend-mode: multiply; 
+}
+
+.sidewindow {
+    width: 250px; 
+    background-color: #454f6f; 
+    border-right: 1px solid #5aa44e; 
+    position: fixed; 
+    height: 100%; 
+    overflow-y: auto; 
+    top: 0; 
+    left: 0; 
+    z-index: 1000; 
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1); 
+}
+
+.sidewindow h2 {
+    color: #fff; 
+    text-align: center; 
+    padding: 15px 10px; 
+    margin: 0; 
+    font-size: 1.2rem; 
+    border-bottom: 1px solid rgba(255,255,255,0.06); 
+    background: transparent; 
+}
+
+.sidewindow ul {
+    list-style: none; 
+    margin: 0; 
+    padding: 0; /* İç boşluk yok */
+}
+
+.sidewindow li {
+    margin: 0; 
+    padding: 0; 
+}
+
+.sidewindow button {
+    display: block; 
+    width: 100%; 
+    padding: 15px 18px; 
+    background: transparent; 
+    border: none; 
+    color: #ede2e2; 
+    text-align: left; 
+    cursor: pointer; 
+    font-size: 16px; 
+    line-height: 1; 
+    outline: none; 
+    -webkit-appearance: none; 
+    -moz-appearance: none;
+    appearance: none;
+    transition: background-color .18s ease, color .18s ease, transform .08s ease, box-shadow .12s ease; 
+}
+
+.sidewindow button.pressed {
+    background: rgba(255,255,255,0.96); 
+    color: #111; /* Koyu yazı */
+    transform: translateY(1px) scale(0.998); 
+    box-shadow: inset 0 1px 0 rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.06); 
+}
+
+.sidewindow button:active {
+    background: rgba(255,255,255,0.04); 
+    transform: translateY(5px); 
+}
+
+.sidewindow li + li button {
+    border-top: 3px solid rgba(255, 255, 255, 0.03); 
+}
+
+.admin-main {
+    margin-left: 270px; 
+    padding: 24px; 
+}
+
+.admin-section h3 {
+    margin-top: 0; 
+    color: #fff; 
+}
+
+.table-wrap {
+    background: rgba(255,255,255,0.06); 
+    padding: 12px; 
+    border-radius: 8px; 
+}
+
+table#usersTable {
+    width: 100%; 
+    border-collapse: collapse; 
+    color: #13eac6ac; 
+}
+
+table#usersTable th, table#usersTable td {
+    padding: 8px 10px; 
+    border-bottom: 1px solid rgba(255,255,255,0.04); 
+    text-align: left; 
+}
+
+table#usersTable input {
+    width: 100%; 
+    padding: 6px; 
+    border-radius: 4px; 
+    border: 1px solid rgba(255,255,255,0.06); 
+    background: rgba(0,0,0,0.2); 
+    color: #fff; 
+}
+
+.save-btn {
+    background: #28a745; 
+    color: white; 
+    border: none; 
+    padding: 6px 8px; 
+    border-radius: 6px; 
+    cursor: pointer; 
+}
+
+.delete-btn {
+    background: #dc3545; 
+    color: white; 
+    border: none; 
+    padding: 6px 8px; 
+    border-radius: 6px; 
+    cursor: pointer; 
+}
+
+.feedback-item {
+    background: rgba(249, 230, 230, 0.03); 
+    margin-bottom: 10px; 
+    padding: 10px; 
+    border-radius: 6px; 
+    color: #fff; 
+}
+
+.fb-meta {
+    font-size: 12px; 
+    opacity: 0.8; 
+    margin-bottom: 6px; 
+}
+
+.fb-msg {
+    white-space: pre-wrap; 
+}
+
+.feedback-detail-modal {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0, 0, 0, 0.7); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    z-index: 2000; 
+}
+
+.feedback-detail-content {
+    background: #2a2f3f; 
+    border-radius: 12px; 
+    padding: 30px; 
+    max-width: 700px; 
+    width: 90%; 
+    max-height: 80vh; 
+    overflow-y: auto; 
+    color: #fff; 
+    position: relative; 
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); 
+}
+
+.detail-close-btn {
+    position: absolute; 
+    top: 15px; 
+    right: 20px; 
+    background: none; 
+    border: none; 
+    color: #fff; 
+    font-size: 28px; 
+    cursor: pointer; 
+    transition: color 0.2s; 
+}
+
+.detail-close-btn:hover {
+    color: #ff6b6b; 
+}
+
+.feedback-detail-content h3 {
+    margin-top: 0; 
+    color: #5aa44e; 
+    margin-bottom: 20px; 
+}
+
+.feedback-detail-content h4 {
+    color: #ede2e2; 
+    margin-top: 20px; 
+    margin-bottom: 10px; 
+    font-size: 1rem; 
+}
+
+.feedback-user-info {
+    background: rgba(255, 255, 255, 0.05); 
+    padding: 15px; 
+    border-radius: 8px; 
+    margin-bottom: 20px; 
+}
+
+.feedback-user-info p {
+    margin: 8px 0; 
+    font-size: 14px; 
+}
+
+.feedback-user-info strong {
+    color: #5aa44e; 
+}
+
+.feedback-message-section {
+    margin-bottom: 20px; 
+}
+
+.feedback-message-box {
+    background: rgba(0, 0, 0, 0.3); 
+    padding: 15px; 
+    border-radius: 8px; 
+    border-left: 3px solid #5aa44e; 
+    white-space: pre-wrap; 
+    word-wrap: break-word; 
+    min-height: 60px; 
+    font-size: 14px; 
+    line-height: 1.5; 
+}
+
+.admin-reply-section {
+    margin-top: 30px; 
+    padding-top: 20px; 
+    border-top: 1px solid rgba(255, 255, 255, 0.1); 
+}
+
+.admin-reply-box {
+    background: rgba(90, 164, 78, 0.1); 
+    padding: 15px; 
+    border-radius: 8px; 
+    border-left: 3px solid #5aa44e; 
+    white-space: pre-wrap; 
+    word-wrap: break-word; 
+    min-height: 40px; 
+    font-size: 14px; 
+    line-height: 1.5; 
+    margin-bottom: 15px; 
+}
+
+.reply-textarea {
+    width: 100%; 
+    padding: 12px; 
+    border-radius: 8px; 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    background: rgba(0, 0, 0, 0.3); 
+    color: #fff; 
+    resize: vertical; 
+    min-height: 80px; 
+    font-family: inherit; 
+    font-size: 14px; 
+    margin-bottom: 15px; 
+}
+
+.reply-textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5); 
+}
+
+.reply-textarea:focus {
+    outline: none; 
+    border-color: #5aa44e; 
+    background: rgba(0, 0, 0, 0.5); 
+}
+
+.send-reply-btn {
+    background: #5aa44e; 
+    color: white; 
+    border: none; 
+    padding: 12px 24px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-size: 16px; 
+    transition: background 0.3s, transform 0.1s; 
+}
+
+.send-reply-btn:hover {
+    background: #4a9a3e; 
+}
+
+.send-reply-btn:active {
+    transform: scale(0.98); 
+}
+
+.send-reply-btn:disabled {
+    background: #666; 
+    cursor: not-allowed; 
+    opacity: 0.6; 
+}
+
+#feedbackList {
+    color: rgb(18, 194, 210);
+}
+
+/*feedbacklist

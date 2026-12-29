@@ -1,0 +1,162 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #a2b89b;
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    background-image: url('../RESİMLER_VİDOLAR/Ilac_Arkaplan.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+.container {
+    max-width: 570px;
+    height: 730px auto;
+    margin: 10px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 1.7em;
+    color: #333;
+}
+
+.üstyazi1 {
+    text-align: center;
+    color: #3aafa9;
+    font-size: 1.2em;
+}
+
+.giris-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.giris-form label {
+    margin-top: 0px;
+    margin-bottom: 7px;
+    display: block;
+    color: #2b7a78;
+    font-weight: 590;
+}
+
+.giris-form input[type="text"],
+.giris-form input[type="password"] {
+    width: 95%;
+    padding: 14px;
+    margin-bottom: 13px;
+    border: 1px solid #446a77;
+    border-radius: 6px;
+    font-size: 1em;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 8px;
+    background: none;
+    border: none;
+    color: #3aafa9;
+    font-size: 0.95em;
+    cursor: pointer;
+    padding: 0 6px;
+}
+
+button {
+    background-color: #3aafa9;
+    color: rgb(255, 255, 255);
+    border: none;
+    padding: 14px;
+    border-radius: 11px;
+    cursor: pointer;
+    font-size: 1.5em;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #39a49a;
+}
+
+.Giris_linki {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 1.3em;
+}
+
+.Giris_linki a {
+    color: #3aafa9;
+    font-weight: 500;
+}
+
+.Giris_linki a:hover {
+    text-decoration: underline;
+}
+
+.logo {
+    display: block;
+    margin: 0 auto 12px auto;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.footer-text {
+    text-align: center;
+    color: #849392;
+    font-size: 0.9em;
+    margin-top: 5px;
+    margin-bottom: 0px;
+}
+
+@media (max-width: 500px) {
+    .logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+
+    .desc {
+        font-size: 0.9em;
+    }
+
+    .giris-form input[type="text"],
+    .giris-form input[type="password"] {
+        padding: 8px;
+        font-size: 0.9em;
+    }
+
+    button {
+        padding: 8px;
+        font-size: 0.9em;
+    }
+
+    .footer-text  {
+        font-size: 0.8em;
+    }
+}

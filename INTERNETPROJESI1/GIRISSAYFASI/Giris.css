@@ -1,0 +1,203 @@
+/* Arka Plan Renk ayarları */
+body {
+    font-family: Arial, sans-serif; /* Sayfa genelinde font ayarı */
+    background-color: #a2b89b;      /* Arka plan rengi */
+    position: relative; /* ::before için gerekli */
+    margin: 0;                      
+    padding: 0;   
+                      
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    background-image: url('../RESİMLER_VİDOLAR/Ilac_Arkaplan.png'); 
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.35; /* Opaklık ayarı */
+    pointer-events: none;
+}
+
+.container {
+    max-width: 400px;               /* Maksimum genişlik */
+    margin: 50px auto;              /* Ortala ve üstten boşluk bırak */
+    background: #fff;             
+    padding: 20px;                  
+    border-radius: 8px;             /* Köşeleri yuvarlat */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+}
+.text-sm {
+    font-size: 0.75rem;
+     text-align: center;             /* Ortala */
+     
+}
+.text-center {
+    text-align: center;
+               /* Ortala */
+    color: #757b7b; 
+}
+.pr-8 {
+    padding-right: 2rem;
+}
+.pl-0 {
+    padding-left: 0;
+}
+/* Başlık stilleri */ /*footer-text*/
+header {
+    text-align: center;             /*Ortalama */
+    margin-bottom: 20px;           
+}
+
+h1 {
+    font-size: 1.8em;               
+    color: #333;                    
+}
+
+/* Açıklama stilleri */
+.üstyazi1 {
+    
+    text-align: center;             
+    color: #3aafa9;                 
+    font-size: 1em;                 
+}
+.üstyazi2 {
+    text-align: center;             /* Ortala */
+    color: #f10e0e;                 
+    font-size: 1em;               
+}
+
+/* Form stilleri */
+.giris-form {
+    display: flex;                  /* Dikey hizalama */
+    flex-direction: column;         /* Alt alta diz */
+}
+
+.giris-form label {
+    margin-top: 10px;              
+    margin-bottom: 6px;            
+    display: block;                 /* Blok eleman */ /* Yeni satırda başlar */
+    color: #2b7a78;              
+    font-weight: 500;               
+}
+
+.giris-form input[type="text"],
+.giris-form input[type="password"] {
+    width: 95%;                     /* Genişlik */
+    padding: 10px;                  
+    margin-bottom: 12px;           
+    border: 1px solid #b2dfdb;      /* Kenarlık rengi */
+    border-radius: 6px;             /* Köşe yuvarlatma */
+    font-size: 1em;                 
+}
+
+/* Şifre göster/gizle butonu stilleri */
+.password-wrapper {
+    position: relative;             /* İçerik konumlandırma */
+    display: flex;                  /* Dikey hizalama */
+    align-items: center;            
+}
+
+.toggle-password {
+    position: absolute;             /* Mutlak konum */
+    right: 8px;                     
+    background: none;               
+    border: none;                   
+    color: #4adcd5;               
+    font-size: 0.99em;              
+    cursor: pointer;                /* El işareti */
+    padding: 0 6px;                 /* Yatay iç boşluk */
+}
+
+
+
+
+
+/* Buton stilleri */
+button {
+    background-color: #3aafa9;      
+    color: white;                  
+    border: none;                   
+    padding: 10px;                  
+    border-radius: 6px;             /* Köşe yuvarlatma */
+    cursor: pointer;                /* El işareti */
+    font-size: 1em;                 
+    transition: background-color 0.3s; /* Renk geçiş efekti */
+}
+
+button:hover {
+    background-color: #4e8b88;      /* Mouse hareket edince oluşan animasyon  */
+}
+
+/* //? Kayıt ol bağlantısı stilleri */
+.kayit_linki {
+    text-align: center;             /* Ortala */
+    margin-top: 12px;               
+}
+
+.kayit_linki a {
+    color: #3aafa9;                 /* Link rengi */
+   
+    font-weight: 500;               
+}
+
+.kayit_linki a:hover {
+    text-decoration: underline;     /* Kayıt Butonunda  alt çizgi */
+}
+
+/* Logo stilleri */
+.logo {
+    display: block;                 /* Blok eleman */
+    margin: 0 auto 12px auto;       /* Ortala ve alt boşluk */
+    width: 64px;                   
+    height: 64px;                   
+    object-fit: contain;            /* Orantılı boyutlandırma */
+     border-radius: 90px;
+}
+
+/* Footer stilleri */
+.footer-text {
+    text-align: center;             /* Ortala */
+    color: #849392;                 
+    font-size: 0.9em;               
+    margin-top: 55px;               
+    margin-bottom: 0px;            
+    
+}
+
+
+
+/* //! Medya sorguları (Telefon uyumluluk için) */
+@media (max-width: 500px) {
+    .logo {
+        width: 48px;              
+        height: 48px;
+    }
+
+    h1 {
+        font-size: 1.5em;          
+    }
+
+    .desc {
+        font-size: 0.9em;         
+    }
+
+    .giris-form input[type="text"],
+    .giris-form input[type="password"] {
+        padding: 8px;              
+        font-size: 0.9em;          
+    }
+
+    button {
+        padding: 8px;             
+        font-size: 0.9em;          
+    }
+
+    .footer-text  {
+        font-size: 0.8em;          
+        
+    }
+    
+}

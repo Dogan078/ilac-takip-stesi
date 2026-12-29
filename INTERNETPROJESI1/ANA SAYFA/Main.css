@@ -1,0 +1,577 @@
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+    padding-top: 80px; 
+}
+
+helpBtn {
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.40);
+  backdrop-filter: blur(2px);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  width: 420px;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+textarea {
+  width: 100%;
+  height: 110px;
+  resize: none;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.info {
+  font-size: 12px;
+  color: #555;
+  margin-top: 10px;
+}
+
+.info a {
+  color: #009688;
+  text-decoration: none;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 15px;
+  gap: 20px;
+}
+
+.cancel {
+  background: none;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  color: #444;
+}
+
+.send {
+  background: #ccc;
+  border: none;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 8px;
+  cursor: not-allowed;
+}
+
+.send.active {
+  background: #00a884;
+  cursor: pointer;
+}
+.sitelogosu {
+    flex: 1;
+     display: flex;
+      justify-content: center;
+       align-items: center;
+        height: 60px;
+}
+.logo {
+    width: 50px;
+     height: 50px;
+      border-radius: 50%;
+       margin: 0 auto; 
+       display: block;
+}
+.user-icon-bar {
+    position: fixed;
+ top: 0;
+  left: 0;
+   width: 100%;
+    height: 60px;
+     background: #fff;
+    z-index: 1000; 
+    box-shadow: 0 2px 8px rgba(44,62,80,0.08);
+     display: flex;
+      align-items: center;
+}
+.user-icon-container {
+    position: relative; 
+    top: 0;
+     left: 18px;
+      z-index: 1001;
+       height: 60px;
+        display: flex;
+         align-items: center;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.10);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.user-icon-image {
+    width: 40px; 
+    height: 40px;
+     border-radius: 50%;
+      cursor: pointer;
+    box-shadow: 0 2px 8px rgba(44,62,80,0.13); 
+    background: #fff;
+     transition: box-shadow 0.2s;
+    animation: pulse 1s infinite;
+}
+
+.user-icon-image:hover {
+    box-shadow: 0 4px 16px rgba(44,62,80,0.18);
+}
+
+.user-icon-image.clicked {
+    animation: none;
+}
+
+.sidebar {
+    position: fixed;
+     top: 0;
+      left: 0;
+       width: 260px;
+        height: 100%;
+         background: #fff;
+    box-shadow: 2px 0 16px rgba(44,62,80,0.13);
+     transform: translateX(-100%);
+    transition: transform 0.3s ease;
+     z-index: 1002;
+      display: flex;
+       flex-direction: column;
+}
+
+.sidebar.open { 
+    transform: translateX(0);
+ }
+
+.sidebar-header {
+    display: flex;
+     justify-content: space-between;
+      align-items: center;
+       padding: 18px 18px 12px 18px;
+    font-size: 1.2em;
+     font-weight: 600;
+      border-bottom: 1px solid #e0e0e0;
+}
+.sidebar-header .close-btn { /* Sidebar'a özel kapatma butonu */
+    background: none;
+     border: none;
+      font-size: 1.7em;
+       cursor: pointer;
+        color: #8fa1ff;
+         padding: 0;
+}
+.sidebar-menu { 
+    list-style: none; 
+    padding: 0;
+     margin: 0;
+
+     }
+.sidebar-menu li {
+     border-bottom: 1px solid #f0f0f0;
+     }
+
+.sidebar-menu li a {
+    display: block;
+     padding: 16px 24px;
+      color: #23272e;
+       text-decoration: none;
+    font-size: 1.1em;
+     transition: background 0.2s, color 0.2s;
+}
+.sidebar-menu li a:hover {
+     background: #dde4fa;
+    
+color: #3aafa9; }
+
+.modal-overlay {
+    position: fixed;
+     top: 0;
+      left: 0;
+       right: 0;
+        bottom: 0;
+         background: rgba(44,62,80,0.25);
+    display: none; 
+    align-items: center;
+     justify-content: center;
+      z-index: 2000;
+}
+.modal-overlay.active {
+     display: flex; 
+    }
+
+.modal-box {
+    background: #fff;
+     padding: 24px 20px;
+      border-radius: 12px; /*?      */
+    box-shadow: 0 4px 24px rgba(44,62,80,0.18); 
+    text-align: center;
+     min-width: 260px;
+      max-width: 90vw;
+}
+
+
+.Ek_Bildirim_Butonlari {
+     margin-top: 18px;
+     display: flex;
+      gap: 18px;
+       justify-content: center;
+     }
+
+
+.Ek_Bildirim_Butonlari button {
+    padding: 8px 22px; 
+    border-radius: 7px;
+     border: none;
+      font-size: 1.1em;
+       font-weight: 500;
+    cursor: pointer; 
+    background: #8fa1ff;
+     color: #fff;
+      transition: background 0.2s;
+}
+
+
+.Ek_Bildirim_Butonlari button:hover {
+     background: #3aafa9;
+     }
+
+
+
+.container {
+    max-width: 800px;
+     margin: 0 auto;
+      background-color: #fff;
+       padding: 29px;
+    border-radius: 12px;
+     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    font-size: 29px;
+     margin-bottom: 20px;
+      color: #333;   
+    color: #1fc562f2; 
+    text-align: center;
+     border-bottom: 4px solid #21332534;
+      padding-bottom: 12px;
+}
+
+
+#addMedBtn {
+    background-color: #1ec859;
+     color: white;
+      padding: 12px 20px; 
+      border: none;
+    border-radius: 15px;
+     cursor: pointer;
+      font-size: 16px;
+       display: block;
+    margin: 20px auto;
+     transition: background-color 0.3s ease;
+      box-shadow: none;
+}
+
+#addMedBtn:hover {
+     background-color: #1da84d;
+     }
+
+
+#medicationList {
+     list-style-type: none;
+     padding: 0; 
+     margin-top: 30px;
+     }
+
+.med-item {
+    background-color: #fdfdfd; 
+    border: 1px solid #ddd;
+     padding: 15px;
+      margin-bottom: 15px;
+    border-radius: 8px; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+     transition: box-shadow 0.3s ease;
+}
+
+
+.med-item:hover {
+     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+
+     }
+
+
+.med-item h3 {
+     margin: 0 0 10px 0;
+     color: #333;
+     }
+
+.med-item p { 
+    margin: 5px 0;
+     color: #555;
+     }
+
+.med-item ul {
+     padding-left: 20px;
+     margin-top: 10px;
+     }
+
+.countdown-container { 
+    margin-top: 15px;
+     padding-top: 15px;
+     border-top: 1px solid #eee;
+     }
+
+.countdown-label {
+     font-size: 14px; 
+    color: #666; 
+    margin-bottom: 8px;
+ }
+
+.progress-bar-bg {
+    background-color: #e9ecef;
+     border-radius: 10px; 
+     height: 12px;
+      width: 100%;
+       overflow: hidden;
+}
+
+.progress-bar-fg {
+    background: linear-gradient(90deg, #1e90ff, #00bfff);
+     height: 100%; 
+     width: 0%;
+    border-radius: 10px; 
+    transition: width 0.5s ease-in-out;
+}
+
+
+.countdown-text {
+    font-size: 18px;
+     font-weight: bold; 
+     color: #0056b3; 
+     text-align: center; 
+     margin-top: 8px;
+}
+
+
+.modal {
+    display: none;
+     position: fixed;
+      z-index: 1000;
+       left: 0;
+        top: 0;
+         width: 100%; 
+         height: 100%;
+    overflow: auto;
+     background-color: rgba(0, 0, 0, 0.5); 
+     animation: fadeIn 0.3s;
+}
+
+
+.modal-content {
+    background-color: #fff;
+     margin: 10% auto;
+      padding: 25px;
+       border: 1px solid #888;
+    width: 90%;
+     max-width: 500px;
+      border-radius: 8px;
+       box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: slideIn 0.3s;
+}
+
+
+@keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+@keyframes slideIn { from {transform: translateY(-50px);} to {transform: translateY(0);} }
+
+.modal-content
+ .modal-close-btn { /* İlaç ekleme modalına özel kapatma butonu */
+    color: #aaa; 
+    float: right; 
+    font-size: 28px;
+     font-weight: bold;
+      cursor: pointer;
+}
+
+
+.modal-content 
+
+
+.modal-close-btn:hover,
+
+.modal-content .modal-close-btn:focus {
+    color: black;
+ }
+
+.form-group {
+     margin-bottom: 15px;
+     }
+
+
+.form-group label { display: block;
+     margin-bottom: 5px;
+      font-weight: bold;
+     }
+
+.form-group input {
+    width: 100%;
+     padding: 10px;
+      border: 1px solid #ccc;
+       border-radius: 4px;
+        box-sizing: border-box;
+}
+
+
+.time-entry { display: flex;
+     align-items: center;
+      gap: 10px;
+       margin-bottom: 10px; }
+
+#submitMedBtn {
+    background-color: #28a745;
+     color: white;
+      padding: 12px 20px;
+       border: none;
+    border-radius: 5px;
+     cursor: pointer;
+      width: 100%;
+       font-size: 18px;
+}
+
+#submitMedBtn:hover {
+     background-color: #218838;
+     }
+
+.dose-countdown {
+    font-size: 13px;
+    color: #444;
+    margin-top: 6px;
+    padding-left: 8px;
+}
+
+.delete-med-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.delete-med-btn:hover {
+    background-color: #c82333;
+    transform: scale(1.05);
+}
+
+.delete-med-btn:active {
+    transform: scale(0.95);
+}
+
+/* Geri Dönüş Bildirimi Modalı Stilleri */
+#adminRepliesModal .modal-content {
+    width: 500px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+#adminRepliesModal .modal-content h2 {
+    color: #333;
+    border-bottom: 2px solid #5aa44e;
+    padding-bottom: 10px;
+}
+
+.admin-replies-list {
+    margin-top: 20px;
+}
+
+.admin-reply-item {
+    background: #f9f9f9;
+    border-left: 4px solid #5aa44e;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.reply-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #999;
+}
+
+.reply-date {
+    font-style: italic;
+}
+
+.reply-your-message {
+    margin-bottom: 15px;
+}
+
+.reply-your-message strong,
+.reply-admin-response strong {
+    color: #333;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.reply-your-message p {
+    background: white;
+    padding: 10px;
+    border-radius: 6px;
+    margin: 5px 0 0 0;
+    color: #666;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.reply-admin-response {
+    background: rgba(90, 164, 78, 0.08);
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.reply-admin-response p {
+    background: white;
+    padding: 10px;
+    border-radius: 6px;
+    margin: 5px 0 0 0;
+    color: #333;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}

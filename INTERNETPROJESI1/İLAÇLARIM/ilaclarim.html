@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İlaçlarım</title>
+    <link rel="stylesheet" href="ilaclarim.css">
+</head>
+<body>
+    <header>
+        <h1>💊 İlaçlarım</h1>
+        <nav>
+            <a href="../ANA SAYFA/Main.html">← Ana Sayfa</a>
+        </nav>
+    </header>
+    <main>
+        <section class="container">
+            <div class="section-header">
+                <h2>Kayıtlı İlaçlar</h2>
+                <p class="subtitle">Tüm ilaçlarınız ve kullanım saatleriniz</p>
+            </div>
+            <div class="controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 İlaç adı ile ara...">
+                </div>
+                <button class="add-btn" onclick="window.location.href='../ANA SAYFA/Main.html'">➕ İlaç Ekle</button>
+            </div>
+            <ul id="medicationList" class="medication-grid">
+                <!-- İlaçlar dinamik olarak buraya eklenecek -->
+            </ul>
+        </section>
+    </main>
+
+    <!-- Kalıcı Sil Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Kalıcı Silme Onayı</h2>
+                <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="deleteMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel-btn" onclick="closeDeleteModal()">İptal Et</button>
+                <button class="modal-btn delete-confirm-btn" onclick="confirmDelete()">Kalıcı Olarak Sil</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Geri Yükleme Modal -->
+    <div id="restoreModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header restore-header">
+                <h2>Geri Yükleme Onayı</h2>
+                <button class="modal-close" onclick="closeRestoreModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="restoreMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel-btn" onclick="closeRestoreModal()">İptal Et</button>
+                <button class="modal-btn restore-confirm-btn" onclick="confirmRestore()">Geri Yükle</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="ilaclarim.js"></script>
+</body>
+</html>

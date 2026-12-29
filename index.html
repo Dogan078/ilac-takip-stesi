@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İlactakip Giriş</title>
+    <link rel="stylesheet" href="INTERNETPROJESI1/GIRISSAYFASI/Giris.css">
+    <script src="INTERNETPROJESI1/GIRISSAYFASI/Giris.js"></script>
+    <link rel="icon"   type="image/png" href="INTERNETPROJESI1/RESİMLER_VİDOLAR/sitelogo.png">
+
+</head>
+<body>
+ 
+    <div class="container"> <!-- Ana konteyner -->
+        <header><!--Ana Yazı   -->
+            <img src="INTERNETPROJESI1/RESİMLER_VİDOLAR/sitelogo.png" alt="İlaç Takip Logo" class="logo">
+            <h1>İlaç Takip Sistemi</h1>
+        </header>
+        <main> <!--alt yazılar-->
+            <p class="üstyazi1">İlaçlarınızı kolayca takip edin, hatırlatıcılar alın ve sağlığınızı koruyun.</p>
+            <p class="üstyazi2">Her İlaç İçin Mutlaka Doktorunuza Danışınız.</p>
+            <p class="üstyazi2">Bu sayfa ilaç önermez</p>
+            <form class="giris-form">
+                
+                <label for="username">E Posta</label>
+                <input type="text" id="username" name="username" placeholder="E postayı giriniz" required>
+                
+                <label for="password">Şifre</label>
+                <div class="password-wrapper"><!--şifre kısmı -->
+                    <input type="password" id="password" name="password" placeholder="Şifrenizi girin" required>
+                                     
+                    <button type="button" class="toggle-password" onclick="togglePassword()">Göster</button>
+                </div>
+                <div id="email-error" style="color: #f10e0e; font-size: 0.95em; margin-bottom: 8px; display: none;"></div>
+               
+               
+                <button type="submit">Giriş Yap</button>
+
+            </form> 
+            
+            <div class="kayit_linki">
+                <span>Hesabınız yok mu?</span>
+                <a href="INTERNETPROJESI1/KAYIT/KAYIT.html" onclick="register()">Kayıt Ol</a>
+            </div>
+            
+            
+        </main>
+        
+        <footer>
+            <p class="footer-text">© 2025 İlaç Takip Sistemi.Tüm hakları saklıdır.</p>
+        </footer>
+        
+<p class="text-sm text-center pl-0 pr-8 sm:pr-10">
+    Sitemiz en iyi hizmet için çerezler kullanmaktadır. Siteye giriş yaparak çerez kullanımını kabul ediyorsunuz.
+    <a href="INTERNETPROJESI1/Cerez-P/Cerez.html" >Daha fazla bilgi</a></p>
+    </div>
+</body>
+</html>
