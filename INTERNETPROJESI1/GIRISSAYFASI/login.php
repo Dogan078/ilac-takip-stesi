@@ -3,6 +3,7 @@ header('Content-Type: application/json; charset=utf-8');
 
 try {
     require_once __DIR__ . '/../api/db.php';
+    require_once __DIR__ . '/../api/record_kvkk_consent.php';
 } catch (Exception $e) {
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => 'Veritabanı bağlantısı kurulamadı.']);
@@ -17,6 +18,12 @@ session_start();// Oturumu başlat
 $input = json_decode(file_get_contents('php://input'), true);
 if (!$input) {
     echo json_encode(['success' => false, 'message' => 'Geçersiz istek.']);
+    exit;
+}
+
+if (($input['kvkkAccepted'] ?? false) !== true) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'Giriş yapmak için KVKK metnini onaylamanız gerekir.']);
     exit;
 }
 
@@ -49,19 +56,19 @@ try {
         KEY window_start_idx (window_start)
     ) ENGINE=InnoDB DEFAULT CHARSET=ascii;");
 
-    $pdo->exec('DELETE FROM login_rate_limits WHERE window_start < DATE_SUB(NOW(), INTERVAL 15 MINUTE)');
+    $pdo->exec('DELETE FROM login_rate_limits WHERE window_start < DATE_SUB(NOW(), INTERVAL 5 MINUTE)');
     $rateLimitStmt = $pdo->prepare(
         'INSERT INTO login_rate_limits (rate_key, window_start, attempts) VALUES (?, NOW(), 1)
          ON DUPLICATE KEY UPDATE
-         attempts = IF(window_start < DATE_SUB(NOW(), INTERVAL 15 MINUTE), 1, attempts + 1),
-         window_start = IF(window_start < DATE_SUB(NOW(), INTERVAL 15 MINUTE), NOW(), window_start)'
+         attempts = IF(window_start < DATE_SUB(NOW(), INTERVAL 5 MINUTE), 1, attempts + 1),
+         window_start = IF(window_start < DATE_SUB(NOW(), INTERVAL 5 MINUTE), NOW(), window_start)'
     );
     $rateLimitStmt->execute([$emailRateKey]);
     $rateLimitStmt->execute([$ipRateKey]);
 
     $rateLimitStmt = $pdo->prepare(
         'SELECT rate_key, attempts FROM login_rate_limits
-         WHERE rate_key IN (?, ?) AND window_start >= DATE_SUB(NOW(), INTERVAL 15 MINUTE)'
+         WHERE rate_key IN (?, ?) AND window_start >= DATE_SUB(NOW(), INTERVAL 5 MINUTE)'
     );
     $rateLimitStmt->execute([$emailRateKey, $ipRateKey]);
     $rateLimits = [];
@@ -71,7 +78,7 @@ try {
 
     if (($rateLimits[$emailRateKey] ?? 0) > 5 || ($rateLimits[$ipRateKey] ?? 0) > 30) {
         http_response_code(429);
-        echo json_encode(['success' => false, 'message' => 'Çok fazla giriş denemesi. Lütfen 15 dakika sonra tekrar deneyin.']);
+        echo json_encode(['success' => false, 'message' => 'Çok fazla giriş denemesi. Lütfen 5 dakika sonra tekrar deneyin.']);
         exit;
     }
 
@@ -83,6 +90,8 @@ try {
         echo json_encode(['success' => false, 'message' => 'E-posta veya parola hatalı.']);
         exit;
     }
+
+    recordKvkkConsent($pdo, (int)$user['id']);
 
     $clearRateLimitStmt = $pdo->prepare('DELETE FROM login_rate_limits WHERE rate_key = ?');
     $clearRateLimitStmt->execute([$emailRateKey]);

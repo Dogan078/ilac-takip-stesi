@@ -37,6 +37,13 @@
                 <label for="confirm-password">Şifre (Tekrar)</label>
                 <input type="password" id="confirm-password" name="confirm-password" placeholder="Şifrenizi tekrar girin" required>
 
+                <div class="kvkk-consent">
+                    <input type="checkbox" id="kvkk-consent" name="kvkk-consent" required>
+                    <label for="kvkk-consent">
+                        <a href="../KVKK.html" data-kvkk-open>KVKK Aydınlatma ve Açık Rıza Metni</a> kapsamında ilaç bilgilerimin ilaç takip amacıyla işlenmesine açık rıza veriyorum.
+                    </label>
+                </div>
+
                 <button type="submit">Kayıt Ol</button>
             </form>
         
@@ -49,5 +56,12 @@
             <p class="footer-text">© 2025 İlaç Takip Sistemi. Tüm hakları saklıdır.</p>
         </footer>
     </div>
+    <dialog class="kvkk-dialog" aria-label="KVKK Aydınlatma ve Açık Rıza Metni">
+        <div class="kvkk-dialog-content">
+            <button type="button" class="kvkk-dialog-close" aria-label="Pencereyi kapat">×</button>
+            <iframe src="../KVKK.html" title="KVKK Aydınlatma ve Açık Rıza Metni"></iframe>
+        </div>
+    </dialog>
+    <script src="../kvkk.js"></script>
 </body>
 </html>

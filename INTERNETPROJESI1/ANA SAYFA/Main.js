@@ -1,4 +1,6 @@
 // Çıkış işlemi için modal pencereyi açar ve sayfa kaydırmasını engeller
+let accountDeleteCsrfToken = null;
+
 function eminmisin() {
     var modal = document.getElementById("modalOverlay");
     modal.classList.add("active");
@@ -169,6 +171,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const modalEvet = document.getElementById("modalEvet");
     const modalHayir = document.getElementById("modalHayir");
     const modalOverlay = document.getElementById("modalOverlay");
+    const deleteAccountBtn = document.getElementById("deleteAccountBtn");
 
     // Kullanıcı adını sunucudan al ve başlığa ekle
     (async function fetchAndSetUser() {
@@ -176,6 +179,10 @@ document.addEventListener("DOMContentLoaded", function() {
             const res = await fetch('../api/get_user.php', { credentials: 'same-origin' });
             const data = await res.json();
             if (data.success && data.user) {
+                accountDeleteCsrfToken = data.csrfToken;
+                if (deleteAccountBtn && accountDeleteCsrfToken) {
+                    deleteAccountBtn.disabled = false;
+                }
                 const greetingEl = document.getElementById('greeting');
                 if (greetingEl) greetingEl.textContent = `Sağlıklı Günler ${data.user.firstname} `;
             }
@@ -183,6 +190,39 @@ document.addEventListener("DOMContentLoaded", function() {
             console.warn('get_user fetch error', e);
         }
     })();
+
+    if (deleteAccountBtn) {
+        deleteAccountBtn.addEventListener("click", async function() {
+            const confirmed = confirm(
+                "Hesabınız, ilaç kayıtlarınız ve hesabınıza bağlı geri bildirimler kalıcı olarak silinecek. Devam etmek istiyor musunuz?"
+            );
+            if (!confirmed) return;
+
+            deleteAccountBtn.disabled = true;
+            try {
+                const response = await fetch('../api/delete_account.php', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': accountDeleteCsrfToken
+                    },
+                    body: JSON.stringify({ confirm: true })
+                });
+                const data = await response.json();
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || 'Hesap silinemedi.');
+                }
+
+                localStorage.removeItem("userIconClicked");
+                window.location.href = "../../index.html";
+            } catch (error) {
+                console.error('Account deletion error:', error);
+                alert(error.message || 'Hesap silinirken bir hata oluştu.');
+                deleteAccountBtn.disabled = false;
+            }
+        });
+    }
 
     if (modalEvet && modalHayir && modalOverlay) {
         modalEvet.addEventListener("click", function() {

@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const emailError = document.getElementById('email-error'); // tüm hatalar burada gösterilecek
     const emailInput = document.getElementById('username');
     const passwordInput = document.getElementById('password');
+    const kvkkConsent = document.getElementById('kvkk-consent');
 
     // Odaklandığında hata mesajını gizle (kendi hata kutun haricinde hiçbir mesaj yok)
     if (emailInput) {
@@ -39,6 +40,13 @@ document.addEventListener("DOMContentLoaded", function() {
     if (!form) return;
 
     form.addEventListener('submit', function(e) {
+        if (!kvkkConsent || !kvkkConsent.checked) {
+            e.preventDefault();
+            emailError.textContent = "Giriş yapmak için KVKK metnini onaylamanız gerekir.";
+            emailError.style.display = 'block';
+            return;
+        }
+
         const emailValue = emailInput ? emailInput.value.trim() : "";
         const passwordValue = passwordInput ? passwordInput.value : "";
 
@@ -69,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         // Sunucuya POST yaparak giriş doğrulaması yap
         e.preventDefault();
-        const payload = { email: emailValue, password: passwordValue };
+        const payload = { email: emailValue, password: passwordValue, kvkkAccepted: kvkkConsent.checked };
             fetch('/ORHAN/INTERNETPROJESI1/GIRISSAYFASI/login.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },

@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const confirmPasswordInput = document.getElementById('confirm-password');
     const fullnameInput = document.getElementById('fullname');
     const fullname2Input = document.getElementById('fullname2');
+    const kvkkConsent = document.getElementById('kvkk-consent');
 
     if (emailInput) {
         emailInput.addEventListener('focus', function() {
@@ -37,6 +38,12 @@ document.addEventListener("DOMContentLoaded", function() {
 
     form.addEventListener('submit', function(e) {
         e.preventDefault();
+
+        if (!kvkkConsent || !kvkkConsent.checked) {
+            emailError.textContent = "Kayıt olmak için KVKK metnini onaylamanız gerekir.";
+            emailError.style.display = "block";
+            return;
+        }
         
         const emailValue = emailInput ? emailInput.value.trim() : "";
         const passwordValue = passwordInput ? passwordInput.value : "";
@@ -85,7 +92,8 @@ document.addEventListener("DOMContentLoaded", function() {
             firstname: fullnameValue,
             lastname: fullname2Value,
             email: emailValue,
-            password: passwordValue
+            password: passwordValue,
+            kvkkAccepted: kvkkConsent.checked
         };
 
         fetch('register.php', {

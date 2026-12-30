@@ -6,6 +6,7 @@ session_start();
 
 try {
     require_once __DIR__ .'/../api/db.php';
+    require_once __DIR__ . '/../api/record_kvkk_consent.php';
 } catch (Exception $e) {
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => 'Veritabanı bağlantısı kurulamadı.']);
@@ -15,6 +16,12 @@ try {
 $input = json_decode(file_get_contents('php://input'), true);
 if (!$input) {
     echo json_encode(['success' => false, 'message' => 'Geçersiz istek.']);
+    exit;
+}
+
+if (($input['kvkkAccepted'] ?? false) !== true) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'Kayıt olmak için KVKK metnini onaylamanız gerekir.']);
     exit;
 }
 
@@ -38,6 +45,8 @@ if (strlen($password) < 8) {
 }
 
 try {
+    ensureKvkkConsentTable($pdo);
+
     // E-posta zaten var mı kontrol et
     $stmt = $pdo->prepare('SELECT id FROM users WHERE email = ? LIMIT 1');
     $stmt->execute([$email]);
@@ -48,15 +57,23 @@ try {
 
     $hash = password_hash($password, PASSWORD_DEFAULT);
     $insert = $pdo->prepare('INSERT INTO users (firstname, lastname, email, password) VALUES (?, ?, ?, ?)');
+    $pdo->beginTransaction();
     $insert->execute([$firstname, $lastname, $email, $hash]);
+    $userId = (int)$pdo->lastInsertId();
+    recordKvkkConsent($pdo, $userId);
+    $pdo->commit();
+
     // Oturuma user id yaz
     try {
-        $_SESSION['user_id'] = (int)$pdo->lastInsertId();
+        $_SESSION['user_id'] = $userId;
     } catch (Exception $e) { /* sess. yazılamazsa yoksay */ }
 
     echo json_encode(['success' => true, 'message' => 'Kayıt başarılı.']);
     exit;
 } catch (Exception $e) {
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
     http_response_code(500);
     error_log('Registration error: ' . $e->getMessage());
     echo json_encode(['success' => false, 'message' => 'Sunucu hatası.']);

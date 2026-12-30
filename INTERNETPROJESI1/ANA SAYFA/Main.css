@@ -211,6 +211,23 @@ textarea {
     
 color: #3aafa9; }
 
+.sidebar-menu .sidebar-delete-account {
+    display: block;
+    width: 100%;
+    padding: 16px 24px;
+    border: 0;
+    background: transparent;
+    color: red;
+    text-align: left;
+    font: inherit;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+.sidebar-menu .sidebar-delete-account:disabled {
+    cursor: not-allowed;
+}
+
 .modal-overlay {
     position: fixed;
      top: 0;

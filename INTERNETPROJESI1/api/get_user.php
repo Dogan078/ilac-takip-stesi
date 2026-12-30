@@ -16,12 +16,15 @@ try {
     $stmt->execute([$userId]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
     if ($user) {
+        if (empty($_SESSION['csrf_token'])) {
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        }
         echo json_encode(['success' => true, 'user' => [
             'id' => (int)$user['id'],
             'firstname' => $user['firstname'],
             'lastname' => $user['lastname'],
             'email' => $user['email']
-        ]]);
+        ], 'csrfToken' => $_SESSION['csrf_token']]);
         exit;
     } else {
         echo json_encode(['success' => false, 'message' => 'Kullanıcı bulunamadı']);

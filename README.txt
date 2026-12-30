@@ -30,6 +30,10 @@ Bundan sonra arama çubuğuna localhost/ORHAN/index.html yazarak sitemi hatasız
  
 Admin sayfasını Açmak için Arama çubuğuna Admin sayfasının html yolunu tam yazmanız gerekmektedir.
 
+⚠️ İnternette yayınlamak için admine özel giriş ve yetki vermeyi unutmayın.
+
+⚠️ BU sayfa sadece bir proje olmakta olup, hiçbir şekilde doktorunuza danışmadan ilaç içmeyi önermez
+
 ⚠️ GITHUB’DA PAYLAŞIM HAKKINDA
 Bu proje GitHub’da kaynak kod olarak paylaşılmaktadır; internette yayınlanmış bir hizmet değildir.
  api/db.php içindeki 127.0.0.1, root ve boş parola ayarları yerel XAMPP ortamı içindir.
