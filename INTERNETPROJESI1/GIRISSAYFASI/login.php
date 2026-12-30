@@ -91,6 +91,7 @@ try {
         exit;
     }
 
+    ensureKvkkConsentTable($pdo);
     recordKvkkConsent($pdo, (int)$user['id']);
 
     $clearRateLimitStmt = $pdo->prepare('DELETE FROM login_rate_limits WHERE rate_key = ?');

@@ -16,7 +16,6 @@ function ensureKvkkConsentTable(PDO $pdo)
 
 function recordKvkkConsent(PDO $pdo, $userId)
 {
-    ensureKvkkConsentTable($pdo);
     $stmt = $pdo->prepare(
         'INSERT INTO user_kvkk_consents (user_id, notice_version, accepted_at)
          VALUES (?, ?, CURRENT_TIMESTAMP)

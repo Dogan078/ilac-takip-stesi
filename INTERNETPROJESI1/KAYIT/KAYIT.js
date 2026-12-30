@@ -96,12 +96,24 @@ document.addEventListener("DOMContentLoaded", function() {
             kvkkAccepted: kvkkConsent.checked
         };
 
-        fetch('register.php', {
+        fetch('/ORHAN/INTERNETPROJESI1/KAYIT/register.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
             body: JSON.stringify(payload)
         })
-        .then(res => res.json())
+        .then(async res => {
+            let data;
+            try {
+                data = await res.json();
+            } catch (err) {
+                throw new Error('Sunucu geçerli bir yanıt vermedi.');
+            }
+            if (!res.ok && data.success !== false) {
+                throw new Error(data.message || 'Kayıt sırasında hata oluştu.');
+            }
+            return data;
+        })
         .then(data => {
             if (data.success) {
                 window.location.href='../../index.html';

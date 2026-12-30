@@ -39,3 +39,9 @@ Bu proje GitHub’da kaynak kod olarak paylaşılmaktadır; internette yayınlan
  api/db.php içindeki 127.0.0.1, root ve boş parola ayarları yerel XAMPP ortamı içindir.
  Projeyi çalıştırırken veritabanı ayarlarınızı kendi ortamınıza göre düzenleyin.
   Paylaşım öncesinde depoda gerçek parolalar, erişim anahtarları veya kişisel veriler bulunmadığını kontrol edin.
+
+──────────────────────────────────────────────────────────────
+
+AKIŞ DİYAGRAMI
+Projenin bütün kod akışını gösteren diyagram:
+AKIS_DIYAGRAMI.md
